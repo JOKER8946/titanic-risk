@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    image: titanic-risk:1.0.0
+    container_name: titanic-api
+    ports:
+      - "8000:8000"
+    command: uvicorn api.app:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  dashboard:
+    image: titanic-risk:1.0.0
+    container_name: titanic-dashboard
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+    command: streamlit run dashboard/dashboard.py --server.address 0.0.0.0 --server.port 8501

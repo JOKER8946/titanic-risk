@@ -1,0 +1,4 @@
+-r requirements.txt
+mlflow==2.19.0
+pytest==8.3.4
+httpx==0.28.1

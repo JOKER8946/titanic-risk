@@ -1,0 +1,54 @@
+{
+  "model_name": "rf",
+  "version": "1.0.0",
+  "threshold": 0.46,
+  "metrics": {
+    "test_auc": 0.8425,
+    "test_f1": 0.7682,
+    "test_precision": 0.7073,
+    "test_recall": 0.8406
+  },
+  "cv_results": {
+    "logreg": {
+      "best_params": {
+        "clf__C": "0.1"
+      },
+      "cv_f1_mean": 0.7753,
+      "cv_f1_std": 0.0454
+    },
+    "rf": {
+      "best_params": {
+        "clf__max_depth": "5",
+        "clf__min_samples_leaf": "3",
+        "clf__n_estimators": "400"
+      },
+      "cv_f1_mean": 0.7808,
+      "cv_f1_std": 0.0462
+    }
+  },
+  "leakage_experiment": {
+    "leaky_test_auc": 0.9777,
+    "correct_test_auc": 0.8218,
+    "inflation": 0.1559,
+    "what_leaked": "Ticket target-encoded on full data; scaler/imputer fitted pre-split"
+  },
+  "n_train": 712,
+  "n_test": 179,
+  "features": {
+    "numeric": [
+      "Age",
+      "Fare",
+      "Pclass",
+      "family_size",
+      "cabin_known",
+      "ticket_group"
+    ],
+    "categorical": [
+      "Sex",
+      "Embarked",
+      "title",
+      "family_bucket",
+      "deck"
+    ]
+  }
+}
